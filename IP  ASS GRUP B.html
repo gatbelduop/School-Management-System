@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Aksum University School Management System</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding-bottom: 30px
+        }
+
+        header {
+            background: #1d3557;
+            color: white;
+            padding: 15px
+        }
+
+        section {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 1000px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            position: relative
+        }
+
+        .login-box {
+            max-width: 450px !important;
+            text-align: left;
+            padding: 40px;
+            margin: 50px auto
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px
+        }
+
+        .form-row label {
+            width: 130px;
+            font-size: 20px;
+            font-weight: bold
+        }
+
+        .form-row input,
+        .form-row select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 18px
+        }
+
+        .btn-row {
+            margin-left: 130px;
+            display: flex;
+            gap: 15px
+        }
+
+        .btn-login {
+            background: #3182ce;
+            color: white;
+            border: 1px solid #2b6cb0;
+            padding: 10px 30px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .btn-cancel-gray {
+            background: #edf2f7;
+            color: #333;
+            border: 1px solid #cbd5e0;
+            padding: 10px 30px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer
+        }
+
+        .reg-nav {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold
+        }
+
+        .nav-active {
+            background: #3182ce;
+            color: white
+        }
+
+        .reg-input {
+            width: 90%;
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px
+        }
+
+        .btn-save {
+            background: #2a9d8f;
+            width: 100%;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px
+        }
+
+        .btn-view-list {
+            background: #1d3557;
+            width: 100%;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer
+        }
+
+        .logout-top-right {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 8px 15px !important;
+            width: auto !important;
+            margin: 0 !important
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+            font-size: 14px
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center
+        }
+
+        th {
+            background: #f8f9fa
+        }
+
+        .btn-del {
+            background: #e71d36;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer
+        }
+
+        .btn-edit {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px
+        }
+
+        .btn-disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            color: #666;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px
+        }
+
+        .result-box {
+            border: 1px solid #aaa;
+            margin-bottom: 20px;
+            padding: 15px;
+            text-align: left;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .result-box legend {
+            font-weight: bold;
+            color: #1d3557
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #eee
+        }
+
+        .reset-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-top: 2px dashed #ccc;
+            background: #fff5f5;
+            border-radius: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Aksum University School Management System</h1><img src="Aksum logo.png" alt="Logo" width="120" height="120">
+    </header>
+
+    <!-- LOGIN -->
+    <section id="loginSection" class="login-box" style="display:block;">
+        <div class="form-row"><label>Role:</label><select id="role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="register">Register</option>
+            </select></div>
+        <div class="form-row"><label>Username:</label><input type="text" id="username"></div>
+        <div class="form-row"><label>Password:</label><input type="password" id="password"></div>
+        <div class="btn-row"><button class="btn-login" onclick="handleAuth()">Login</button><button
+                class="btn-cancel-gray" onclick="location.reload()">Cancel</button></div>
+    </section>
+
+    <!-- REGISTRAR PANEL -->
+    <section id="registrationForm">
+        <button class="btn-cancel logout-top-right" onclick="location.reload()">Logout</button>
+        <h2>Registrar Control Panel</h2>
+        <div class="reg-nav"><button id="btnStud" class="nav-btn nav-active" onclick="switchReg('stud')">Student
+                Register</button><button id="btnTeach" class="nav-btn" onclick="switchReg('teach')">Teacher
+                Register</button></div>
+        <div id="studSection">
+            <h3 id="studFormTitle">Register New Student</h3><input type="hidden" id="editingStudentIndex" value="-1">
+            <input type="text" id="fName" placeholder="First Name" class="reg-input"><input type="text" id="mName"
+                placeholder="Middle Name" class="reg-input"><input type="text" id="lName" placeholder="Last Name"
+                class="reg-input">
+            <input type="text" id="newAKU" placeholder="AKU ID" class="reg-input"><input type="text" id="phone"
+                placeholder="Phone" class="reg-input"><input type="text" id="dept" placeholder="Department"
+                class="reg-input">
+            <div style="margin:10px;text-align:left;padding-left:5%"><label>Sex:</label><select id="newSex">
+                    <option>Male</option>
+                    <option>Female</option>
+                </select><label style="margin-left:15px">Stream:</label><select id="stream">
+                    <option>Natural</option>
+                    <option>Social</option>
+                </select><label style="margin-left:15px">Program:</label><select id="program">
+                    <option>Regular</option>
+                    <option>Extension</option>
+                </select></div>
+            <div style="margin:10px;text-align:left;padding-left:5%"><label>Semester:</label><select id="semester">
+                    <option>I</option>
+                    <option>II</option>
+                </select></div>
+            <input type="password" id="newStudentPass" placeholder="Set Password" class="reg-input">
+            <button class="btn-save" onclick="handleStudentSave()">Register Student</button>
+            <button class="btn-view-list" onclick="show('viewAllStudents')">View & Edit Student Records</button>
+            <button id="cancelStudEditBtn" class="btn-cancel" style="display:none;width:100%;margin-top:5px"
+                onclick="resetStudentForm()">Cancel Edit</button>
+            <div class="reset-box">
+                <h4>Reset Student Password</h4><input type="text" id="resetID" placeholder="Student ID"
+                    class="reg-input" style="width:40%"><input type="password" id="resetNewPass"
+                    placeholder="New Password" class="reg-input" style="width:40%"><button class="btn-save"
+                    style="background:#e67e22;width:auto;padding:10px 20px" onclick="resetPassword()">Reset
+                    Password</button>
+            </div>
+        </div>
+        <div id="teachSection" style="display:none">
+            <h3 id="teacherFormTitle">Register New Teacher</h3><input type="hidden" id="editingTeacherIndex" value="-1">
+            <input type="text" id="tfName" placeholder="First Name" class="reg-input"><input type="text" id="tmName"
+                placeholder="Middle Name" class="reg-input"><input type="text" id="tlName" placeholder="Last Name"
+                class="reg-input">
+            <input type="text" id="tPhone" placeholder="Phone" class="reg-input">
+            <div><label>Sex:</label><select id="tSex">
+                    <option>Male</option>
+                    <option>Female</option>
+                </select></div>
+            <input type="text" id="tUser" placeholder="Username (Login ID)" class="reg-input"><input type="text"
+                id="tDept" placeholder="Department" class="reg-input"><input type="text" id="tCourse"
+                placeholder="Course to Teach" class="reg-input"><input type="password" id="tPass" placeholder="Password"
+                class="reg-input">
+            <button class="btn-save" style="background:#457b9d" onclick="handleTeacherSave()">Register Teacher</button>
+            <button class="btn-view-list" style="background:#1d3557" onclick="show('viewAllTeachers')">View & Edit
+                Teacher Records</button>
+            <button id="cancelTeachEditBtn" class="btn-cancel" style="display:none;width:100%;margin-top:5px"
+                onclick="resetTeacherForm()">Cancel Edit</button>
+        </div>
+    </section>
+
+    <!-- TEACHER DASHBOARD -->
+    <section id="dashboard"><button class="btn-cancel logout-top-right" onclick="location.reload()">Logout</button>
+        <h2 id="teacherWelcome">Teacher Dashboard</h2>
+        <p id="assignedCourseMsg" style="font-weight:bold;color:#1d3557"></p><button class="btn-save"
+            onclick="openGrading()">Enter Student Result</button><button class="btn-save"
+            style="background:#457b9d;margin-top:15px" onclick="show('list');renderTable()">View Student Grades</button>
+    </section>
+
+    <!-- GRADING -->
+    <section id="grading">
+        <h2 id="gradingTitle">Update Student Result</h2>
+        <div style="background:#e2e8f0;padding:10px;margin-bottom:15px;border-radius:5px"><label>Course:</label><input
+                type="text" id="fixedCourse" readonly
+                style="border:none;background:transparent;font-weight:bold;font-size:18px"></div><input type="text"
+            id="searchID" placeholder="Student ID" style="width:90%;padding:12px"><input type="number" id="a1"
+            placeholder="Assign-1 (10)"><input type="number" id="a2" placeholder="Assign-2 (10)"><input type="number"
+            id="q1" placeholder="Quiz-1 (15)"><input type="number" id="q2" placeholder="Quiz-2 (15)"><input
+            type="number" id="fe" placeholder="Final Exam (50)"><input type="text" id="gr"
+            placeholder="Grade e.g. A+"><button class="btn-save" onclick="updateRecord()">Save Result</button><button
+            class="btn-cancel" onclick="show('dashboard');clearGradingFields()">Back</button>
+    </section>
+
+    <!-- STUDENT RECORDS VIEW (REGISTRAR) -->
+    <section id="viewAllStudents">
+        <h2>Student Records</h2>
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>ID</th>
+                        <th>Phone</th>
+                        <th>Dept</th>
+                        <th>Sex</th>
+                        <th>Stream</th>
+                        <th>Program</th>
+                        <th>Sem</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="allStudentsTable"></tbody>
+            </table>
+        </div><br><button class="btn-cancel" onclick="show('registrationForm')">Back</button>
+    </section>
+
+    <!-- TEACHER RECORDS VIEW -->
+    <section id="viewAllTeachers">
+        <h2>Teacher Records</h2>
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Sex</th>
+                        <th>Phone</th>
+                        <th>Username</th>
+                        <th>Dept</th>
+                        <th>Course</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="allTeachersTable"></tbody>
+            </table>
+        </div><br><button class="btn-cancel" onclick="show('registrationForm')">Back</button>
+    </section>
+
+    <!-- STUDENT VIEW -->
+    <section id="studentView"><button class="btn-cancel logout-top-right" onclick="location.reload()">Logout</button>
+        <h2 id="welcomeMsg"></h2>
+        <div id="resultsArea"></div>
+    </section>
+
+    <!-- TEACHER GRADE LIST -->
+    <section id="list">
+        <h2>Academic Records</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>ID</th>
+                    <th>Subject</th>
+                    <th>Total</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table><br><button class="btn-cancel" onclick="show('dashboard')">Back</button>
+    </section>
+
+    <script>
+        // ---------- GLOBALS ----------
+        let currentUser = null;
+        const STU_KEY = "portal_db";
+        const TEA_KEY = "teacher_db";
+
+        // UI helpers
+        function show(id) { document.querySelectorAll('section').forEach(s => s.style.display = 'none'); document.getElementById(id).style.display = 'block'; if (id === 'viewAllStudents') renderAllStudentsList(); if (id === 'viewAllTeachers') renderAllTeachersList(); if (id === 'list') renderTable(); }
+
+        // ---------- AUTHENTICATION ----------
+        function handleAuth() {
+            const role = document.getElementById('role').value, user = document.getElementById('username').value, pass = document.getElementById('password').value;
+            if (role === 'register' && pass === "9999") show('registrationForm');
+            else if (role === 'teacher') {
+                let teachers = JSON.parse(localStorage.getItem(TEA_KEY)) || [];
+                let found = teachers.find(t => t.user === user && t.pass === pass);
+                if (found || (user === "admin" && pass === "1234")) {
+                    currentUser = found || { name: "Admin", course: "All Courses" };
+                    document.getElementById('teacherWelcome').innerText = "Welcome, " + currentUser.name;
+                    document.getElementById('assignedCourseMsg').innerText = "Assigned Course: " + (currentUser.course || "None");
+                    show('dashboard');
+                } else alert("Wrong Teacher Credentials!");
+            }
+            else if (role === 'student') {
+                let students = JSON.parse(localStorage.getItem(STU_KEY)) || [];
+                let found = students.find(s => s.idNo === user && s.password === pass);
+                if (found) displayResults(found); else alert("Wrong Student ID/Password!");
+            }
+        }
+
+        // ---------- STUDENT RESULT DISPLAY ----------
+        function displayResults(student) {
+            show('studentView');
+            document.getElementById('welcomeMsg').innerText = "Grades for " + student.fullName;
+            let area = document.getElementById('resultsArea'); area.innerHTML = "";
+            for (let sub in student.results) {
+                let r = student.results[sub];
+                area.innerHTML += `<fieldset class="result-box"><legend>${sub}</legend><div class="result-row"><span>Assign-1 (10):</span><b>${r.a1 || 0}</b></div><div class="result-row"><span>Assign-2 (10):</span><b>${r.a2 || 0}</b></div><div class="result-row"><span>Quiz-1 (15):</span><b>${r.q1 || 0}</b></div><div class="result-row"><span>Quiz-2 (15):</span><b>${r.q2 || 0}</b></div><div class="result-row"><span>Final Exam (50):</span><b>${r.fe || 0}</b></div><div class="result-row"><span>Total Mark:</span><b>${r.total}</b></div><div class="result-row"><span>Grade:</span><b style="color:red;">${r.grade}</b></div></fieldset>`;
+            }
+        }
+
+        // ---------- TEACHER GRADING OPERATIONS ----------
+        function openGrading() {
+            if (!currentUser.course) return alert("No course assigned to you!");
+            document.getElementById('fixedCourse').value = currentUser.course;
+            show('grading');
+        }
+
+        function updateRecord() {
+            let id = document.getElementById('searchID').value, course = document.getElementById('fixedCourse').value;
+            let students = JSON.parse(localStorage.getItem(STU_KEY)) || [];
+            let idx = students.findIndex(s => s.idNo === id);
+            if (idx === -1) { alert("Student ID not found!"); return; }
+            let a1 = parseFloat(document.getElementById('a1').value) || 0, a2 = parseFloat(document.getElementById('a2').value) || 0, q1 = parseFloat(document.getElementById('q1').value) || 0, q2 = parseFloat(document.getElementById('q2').value) || 0, fe = parseFloat(document.getElementById('fe').value) || 0;
+            let total = (a1 + a2 + q1 + q2 + fe).toFixed(1);
+            let grade = document.getElementById('gr').value;
+            if (!students[idx].results) students[idx].results = {};
+            students[idx].results[course] = { a1, a2, q1, q2, fe, total, grade };
+            localStorage.setItem(STU_KEY, JSON.stringify(students));
+            alert("Result Saved!");
+            clearGradingFields();
+            show('dashboard');
+        }
+        function clearGradingFields() { ["searchID", "a1", "a2", "q1", "q2", "fe", "gr"].forEach(id => document.getElementById(id).value = ""); }
+
+        function renderTable() {
+            let students = JSON.parse(localStorage.getItem(STU_KEY)) || [];
+            let tbody = document.getElementById('tableBody'); tbody.innerHTML = "";
+            students.forEach(s => {
+                for (let sub in s.results) {
+                    if (sub === currentUser.course || currentUser.name === "Admin") {
+                        let res = s.results[sub];
+                        let isSubmitted = (res.grade && res.grade !== "");
+                        let actionBtn = isSubmitted ? `<button class="btn-disabled" onclick="alert('Grade locked')">Grade Submitted</button>` : `<button class="btn-edit" onclick="editResult('${s.idNo}','${sub}')">Edit</button>`;
+                        tbody.innerHTML += `<tr><td>${s.fullName}</td><td>${s.idNo}</td><td>${sub}</td><td>${res.total}</td><td>${res.grade}</td><td>${actionBtn}</td></tr>`;
+                    }
+                }
+            });
+        }
+        function editResult(studID, course) {
+            let students = JSON.parse(localStorage.getItem(STU_KEY));
+            let student = students.find(s => s.idNo === studID);
+            let r = student.results[course];
+            document.getElementById('searchID').value = studID;
+            document.getElementById('fixedCourse').value = course;
+            document.getElementById('a1').value = r.a1; document.getElementById('a2').value = r.a2;
+            document.getElementById('q1').value = r.q1; document.getElementById('q2').value = r.q2;
+            document.getElementById('fe').value = r.fe; document.getElementById('gr').value = r.grade;
+            show('grading');
+        }
+
+        // ---------- REGISTRAR: STUDENT MANAGEMENT ----------
+        function handleStudentSave() {
+            let f = document.getElementById('fName').value, m = document.getElementById('mName').value, l = document.getElementById('lName').value,
+                id = document.getElementById('newAKU').value, phone = document.getElementById('phone').value, dept = document.getElementById('dept').value,
+                sex = document.getElementById('newSex').value, stream = document.getElementById('stream').value, program = document.getElementById('program').value,
+                sem = document.getElementById('semester').value, pass = document.getElementById('newStudentPass').value;
+            let editIdx = parseInt(document.getElementById('editingStudentIndex').value);
+            if (!f || !id) return alert("First name and ID required!");
+            let students = JSON.parse(localStorage.getItem(STU_KEY)) || [];
+            let studentObj = { fullName: `${f} ${m} ${l}`.trim(), idNo: id, phone, dept, sex, stream, program, semester: sem, password: pass, results: (editIdx !== -1 && students[editIdx]?.results) || {} };
+            if (editIdx === -1) students.push(studentObj); else students[editIdx] = studentObj;
+            localStorage.setItem(STU_KEY, JSON.stringify(students));
+            alert("Student saved!"); resetStudentForm();
+        }
+        function renderAllStudentsList() {
+            let students = JSON.parse(localStorage.getItem(STU_KEY)) || [];
+            let b = document.getElementById('allStudentsTable'); b.innerHTML = "";
+            students.forEach((s, idx) => {
+                b.innerHTML += `<tr><td>${s.fullName}</td><td>${s.idNo}</td><td>${s.phone || '-'}</td><td>${s.dept || '-'}</td><td>${s.sex || '-'}</td><td>${s.stream || '-'}</td><td>${s.program || '-'}</td><td>${s.semester || '-'}</td><td><button class="btn-edit" onclick="editStudent(${idx})">Edit</button><button class="btn-del" onclick="deleteItem('${STU_KEY}',${idx},'renderAllStudentsList')">Del</button></td></tr>`;
+            });
+        }
+        function editStudent(idx) {
+            let students = JSON.parse(localStorage.getItem(STU_KEY));
+            let s = students[idx];
+            let nameParts = s.fullName.split(' ');
+            document.getElementById('fName').value = nameParts[0] || '';
+            document.getElementById('mName').value = nameParts[1] || '';
+            document.getElementById('lName').value = nameParts[2] || '';
+            document.getElementById('newAKU').value = s.idNo;
+            document.getElementById('phone').value = s.phone || '';
+            document.getElementById('dept').value = s.dept || '';
+            document.getElementById('newSex').value = s.sex || 'Male';
+            document.getElementById('stream').value = s.stream || 'Natural';
+            document.getElementById('program').value = s.program || 'Regular';
+            document.getElementById('semester').value = s.semester || 'I';
+            document.getElementById('newStudentPass').value = s.password;
+            document.getElementById('editingStudentIndex').value = idx;
+            document.getElementById('studFormTitle').innerText = "Edit Student";
+            document.getElementById('cancelStudEditBtn').style.display = "block";
+            show('registrationForm'); switchReg('stud');
+        }
+        function resetStudentForm() {
+            document.getElementById('editingStudentIndex').value = "-1";
+            document.getElementById('studFormTitle').innerText = "Register New Student";
+            document.getElementById('cancelStudEditBtn').style.display = "none";
+            ["fName", "mName", "lName", "newAKU", "phone", "dept", "newStudentPass"].forEach(id => document.getElementById(id).value = "");
+            document.getElementById('newSex').value = "Male"; document.getElementById('stream').value = "Natural"; document.getElementById('program').value = "Regular"; document.getElementById('semester').value = "I";
+        }
+        function resetPassword() {
+            let id = document.getElementById('resetID').value, newPwd = document.getElementById('resetNewPass').value;
+            if (!id || !newPwd) return alert("Enter ID and new password");
+            let students = JSON.parse(localStorage.getItem(STU_KEY)) || [];
+            let idx = students.findIndex(s => s.idNo === id);
+            if (idx !== -1) { students[idx].password = newPwd; localStorage.setItem(STU_KEY, JSON.stringify(students)); alert("Password reset!"); } else alert("Student ID not found");
+        }
+
+        // ---------- REGISTRAR: TEACHER MANAGEMENT ----------
+        function handleTeacherSave() {
+            let f = document.getElementById('tfName').value, m = document.getElementById('tmName').value, l = document.getElementById('tlName').value,
+                phone = document.getElementById('tPhone').value, sex = document.getElementById('tSex').value, user = document.getElementById('tUser').value,
+                dept = document.getElementById('tDept').value, course = document.getElementById('tCourse').value, pass = document.getElementById('tPass').value;
+            let editIdx = parseInt(document.getElementById('editingTeacherIndex').value);
+            if (!f || !user) return alert("Name & username required");
+            let teachers = JSON.parse(localStorage.getItem(TEA_KEY)) || [];
+            let tObj = { name: `${f} ${m} ${l}`.trim(), phone, sex, user, dept, course, pass };
+            if (editIdx === -1) teachers.push(tObj); else teachers[editIdx] = tObj;
+            localStorage.setItem(TEA_KEY, JSON.stringify(teachers));
+            alert("Teacher saved!"); resetTeacherForm();
+        }
+        function renderAllTeachersList() {
+            let teachers = JSON.parse(localStorage.getItem(TEA_KEY)) || [];
+            let b = document.getElementById('allTeachersTable'); b.innerHTML = "";
+            teachers.forEach((t, idx) => {
+                b.innerHTML += `<tr><td>${t.name}</td><td>${t.sex || '-'}</td><td>${t.phone || '-'}</td><td>${t.user}</td><td>${t.dept || '-'}</td><td>${t.course || '-'}</td><td><button class="btn-edit" onclick="editTeacher(${idx})">Edit</button><button class="btn-del" onclick="deleteItem('${TEA_KEY}',${idx},'renderAllTeachersList')">Del</button></td></tr>`;
+            });
+        }
+        function editTeacher(idx) {
+            let teachers = JSON.parse(localStorage.getItem(TEA_KEY));
+            let t = teachers[idx];
+            let parts = t.name.split(' ');
+            document.getElementById('tfName').value = parts[0] || '';
+            document.getElementById('tmName').value = parts[1] || '';
+            document.getElementById('tlName').value = parts[2] || '';
+            document.getElementById('tPhone').value = t.phone || '';
+            document.getElementById('tSex').value = t.sex || 'Male';
+            document.getElementById('tUser').value = t.user;
+            document.getElementById('tDept').value = t.dept || '';
+            document.getElementById('tCourse').value = t.course || '';
+            document.getElementById('tPass').value = t.pass;
+            document.getElementById('editingTeacherIndex').value = idx;
+            document.getElementById('teacherFormTitle').innerText = "Edit Teacher";
+            document.getElementById('cancelTeachEditBtn').style.display = "block";
+            show('registrationForm'); switchReg('teach');
+        }
+        function resetTeacherForm() {
+            document.getElementById('editingTeacherIndex').value = "-1";
+            document.getElementById('teacherFormTitle').innerText = "Register New Teacher";
+            document.getElementById('cancelTeachEditBtn').style.display = "none";
+            ["tfName", "tmName", "tlName", "tPhone", "tUser", "tDept", "tCourse", "tPass"].forEach(id => document.getElementById(id).value = "");
+            document.getElementById('tSex').value = "Male";
+        }
+
+        // ---------- UTILITIES ----------
+        function switchReg(type) {
+            document.getElementById('studSection').style.display = type === 'stud' ? 'block' : 'none';
+            document.getElementById('teachSection').style.display = type === 'teach' ? 'block' : 'none';
+            document.getElementById('btnStud').className = type === 'stud' ? 'nav-btn nav-active' : 'nav-btn';
+            document.getElementById('btnTeach').className = type === 'teach' ? 'nav-btn nav-active' : 'nav-btn';
+        }
+        function deleteItem(key, idx, refreshFn) {
+            if (confirm("Delete permanently?")) {
+                let data = JSON.parse(localStorage.getItem(key)); data.splice(idx, 1);
+                localStorage.setItem(key, JSON.stringify(data));
+                window[refreshFn]();
+            }
+        }
+    </script>
+</body>
+
+</html>
